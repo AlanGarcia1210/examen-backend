@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Videojuegos - Listado</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { padding: 5px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Catálogo de Videojuegos</h1>
+    <a href="crear.html"><button class="btn" style="background-color: #4CAF50; color: white;">+ Agregar Nuevo Videojuego</button></a>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Plataforma</th>
+                <th>Género</th>
+                <th>Año</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="lista-videojuegos">
+            </tbody>
+    </table>
+
+    <script>
+        const API_URL = "http://localhost:3000/videojuegos";
+
+        function cargarVideojuegos() {
+            fetch(API_URL)
+                .then(response => response.json())
+                .then(data => {
+                    const tbody = document.getElementById('lista-videojuegos');
+                    tbody.innerHTML = '';
+                    data.forEach(v => {
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>${v.id}</td>
+                                <td>${v.nombre}</td>
+                                <td>${v.plataforma}</td>
+                                <td>${v.genero}</td>
+                                <td>${v.lanzamiento}</td>
+                                <td>
+                                    <button class="btn" onclick="location.href='editar.html?id=${v.id}'">Editar</button>
+                                    <button class="btn" onclick="location.href='eliminar.html?id=${v.id}'" style="background-color: #ff4d4d; color: white;">Eliminar</button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        window.onload = cargarVideojuegos;
+    </script>
+</body>
+</html>

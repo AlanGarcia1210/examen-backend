@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Videojuego</title>
+</head>
+<body>
+    <h1>Modificar Videojuego</h1>
+    <form id="formEditar">
+        <input type="hidden" id="id">
+        <label>Nombre:</label><br>
+        <input type="text" id="nombre" required><br><br>
+        
+        <label>Plataforma:</label><br>
+        <input type="text" id="plataforma" required><br><br>
+        
+        <label>Género:</label><br>
+        <input type="text" id="genero" required><br><br>
+        
+        <label>Año de Lanzamiento:</label><br>
+        <input type="text" id="lanzamiento" required><br><br>
+        
+        <button type="submit">Actualizar Cambios</button>
+        <a href="index.html">Volver</a>
+    </form>
+
+    <script>
+        const API_URL = "http://localhost:3000/videojuegos";
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+
+        // Cargar datos actuales del registro [cite: 68]
+        window.onload = function() {
+            fetch(`${API_URL}/${id}`)
+                .then(res => res.json())
+                .then(v => {
+                    document.getElementById('nombre').value = v.nombre;
+                    document.getElementById('plataforma').value = v.plataforma;
+                    document.getElementById('genero').value = v.genero;
+                    document.getElementById('lanzamiento').value = v.lanzamiento;
+                });
+        };
+
+        document.getElementById('formEditar').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const actualizado = {
+                nombre: document.getElementById('nombre').value,
+                plataforma: document.getElementById('plataforma').value,
+                genero: document.getElementById('genero').value,
+                lanzamiento: document.getElementById('lanzamiento').value
+            };
+
+            fetch(`${API_URL}/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(actualizado)
+            })
+            .then(() => {
+                alert('Actualizado correctamente');
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+</html>

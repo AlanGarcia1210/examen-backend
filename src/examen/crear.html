@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Videojuego</title>
+</head>
+<body>
+    <h1>Registrar Nuevo Videojuego</h1>
+    <form id="formCrear">
+        <label>Nombre:</label><br>
+        <input type="text" id="nombre" required><br><br>
+        
+        <label>Plataforma:</label><br>
+        <input type="text" id="plataforma" required><br><br>
+        
+        <label>Género:</label><br>
+        <input type="text" id="genero" required><br><br>
+        
+        <label>Año de Lanzamiento:</label><br>
+        <input type="text" id="lanzamiento" required><br><br>
+        
+        <button type="submit">Guardar Videojuego</button>
+        <a href="index.html">Cancelar</a>
+    </form>
+
+    <script>
+        const API_URL = "http://localhost:3000/videojuegos";
+
+        document.getElementById('formCrear').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nuevoVideojuego = {
+                nombre: document.getElementById('nombre').value,
+                plataforma: document.getElementById('plataforma').value,
+                genero: document.getElementById('genero').value,
+                lanzamiento: document.getElementById('lanzamiento').value
+            };
+
+            fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(nuevoVideojuego)
+            })
+            .then(res => res.json())
+            .then(() => {
+                alert('¡Videojuego creado con éxito!');
+                window.location.href = 'index.html';
+            })
+            .catch(err => alert('Error al crear: ' + err));
+        });
+    </script>
+</body>
+</html>

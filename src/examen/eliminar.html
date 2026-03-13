@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar Videojuego</title>
+</head>
+<body>
+    <h1>Confirmar Eliminación</h1>
+    <div id="detalle">
+        <p>Cargando datos del registro...</p>
+    </div>
+    
+    <p><strong>¿Estás seguro de que deseas eliminar este videojuego? Esta acción no se puede deshacer. [cite: 72]</strong></p>
+    
+    <button id="btnEliminar" style="background-color: red; color: white; padding: 10px;">SÍ, ELIMINAR REGISTRO</button>
+    <a href="index.html"><button style="padding: 10px;">CANCELAR</button></a>
+
+    <script>
+        const API_URL = "http://localhost:3000/videojuegos";
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+
+        // Mostrar qué estamos por eliminar
+        fetch(`${API_URL}/${id}`)
+            .then(res => res.json())
+            .then(v => {
+                document.getElementById('detalle').innerHTML = `
+                    <p><strong>ID:</strong> ${v.id}</p>
+                    <p><strong>Nombre:</strong> ${v.nombre}</p>
+                    <p><strong>Plataforma:</strong> ${v.plataforma}</p>
+                `;
+            });
+
+        document.getElementById('btnEliminar').addEventListener('click', function() {
+            fetch(`${API_URL}/${id}`, {
+                method: 'DELETE'
+            })
+            .then(() => {
+                alert('Registro eliminado correctamente');
+                window.location.href = 'index.html';
+            })
+            .catch(err => alert('Error al eliminar: ' + err));
+        });
+    </script>
+</body>
+</html>
